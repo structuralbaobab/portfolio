@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aleksandar Babić — Structural Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:    #1B3A5C;
+      --navy-dk: #0f2340;
+      --steel:   #2C5F8A;
+      --accent:  #C8A96E;
+      --light:   #F4F1EC;
+      --mid:     #8A8A7A;
+      --dark:    #1A1A14;
+      --white:   #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(27, 58, 92, 0.96);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 300; letter-spacing: 0.08em;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 400; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--navy-dk);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(44,95,138,0.35) 0%, transparent 70%),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 40px,
+          rgba(255,255,255,0.015) 40px,
+          rgba(255,255,255,0.015) 41px
+        );
+    }
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 4rem 6rem 6rem;
+      position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem; font-weight: 400;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .hero-name em { font-style: italic; color: var(--accent); }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 300; color: rgba(255,255,255,0.55);
+      letter-spacing: 0.06em; margin-bottom: 2.5rem;
+    }
+    .hero-summary {
+      font-size: 0.92rem; line-height: 1.8;
+      color: rgba(255,255,255,0.65); max-width: 480px;
+      margin-bottom: 3rem; font-weight: 300;
+    }
+    .hero-badges { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .badge {
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(200,169,110,0.4);
+      color: var(--accent); font-size: 0.72rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; padding: 6rem 4rem;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr; gap: 0.6rem;
+      width: 100%; max-width: 440px; opacity: 0.85;
+    }
+    .hero-grid img {
+      width: 100%; height: 180px; object-fit: cover;
+      filter: grayscale(20%) contrast(1.05);
+    }
+    .hero-grid img:first-child {
+      grid-column: 1 / -1; height: 220px;
+    }
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.5rem; color: rgba(255,255,255,0.35);
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, rgba(200,169,110,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 6rem; }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem; display: block;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--navy); margin-bottom: 3.5rem;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: var(--accent); margin-bottom: 3.5rem;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 2fr; gap: 6rem;
+      max-width: 1100px;
+    }
+    .about-meta { padding-top: 0.5rem; }
+    .about-meta-item { margin-bottom: 2rem; }
+    .about-meta-label {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--mid); display: block; margin-bottom: 0.3rem;
+    }
+    .about-meta-value { font-size: 0.9rem; color: var(--navy); font-weight: 500; }
+    .about-text p {
+      font-size: 1.05rem; line-height: 1.85;
+      color: #3a3a32; margin-bottom: 1.5rem; font-weight: 300;
+    }
+
+    /* ── PROJECTS ── */
+    .projects { background: var(--light); }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
+    .project-card {
+      background: var(--white);
+      overflow: hidden; position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .project-card:hover { transform: translateY(-4px); }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-card:hover .project-img { transform: scale(1.04); }
+
+    .project-img-wrap {
+      width: 100%; aspect-ratio: 16/10; overflow: hidden; position: relative;
+      background: var(--navy-dk);
+    }
+    .project-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .project-overlay {
+      position: absolute; inset: 0;
+      background: rgba(27,58,92,0.85);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      flex-wrap: wrap; padding: 1rem;
+    }
+    .overlay-btn {
+      padding: 0.6rem 1.4rem;
+      border: 1px solid var(--accent);
+      color: var(--accent); font-size: 0.72rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s, color 0.2s;
+      background: transparent;
+    }
+    .overlay-btn:hover {
+      background: var(--accent); color: var(--navy-dk);
+    }
+    .project-body { padding: 2rem 2rem 2.5rem; }
+    .project-type {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); display: block; margin-bottom: 0.6rem;
+    }
+    .project-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 400; color: var(--navy);
+      line-height: 1.2; margin-bottom: 0.4rem;
+    }
+    .project-subtitle {
+      font-size: 0.8rem; color: var(--mid); margin-bottom: 1rem; font-style: italic;
+    }
+    .project-desc {
+      font-size: 0.88rem; line-height: 1.75; color: #4a4a42;
+      font-weight: 300; margin-bottom: 1.4rem;
+    }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      background: var(--light); color: var(--navy); border: 1px solid #ddd;
+    }
+
+    /* ── CERTIFICATES ── */
+    .certificates { background: var(--navy-dk); }
+    .certificates .section-title { color: var(--white); }
+    .certs-intro {
+      font-size: 0.92rem; color: rgba(255,255,255,0.55);
+      margin-bottom: 3rem; max-width: 560px; font-weight: 300; line-height: 1.8;
+    }
+    .certs-group { margin-bottom: 3rem; }
+    .certs-group-label {
+      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.2rem; display: block;
+      padding-bottom: 0.6rem; border-bottom: 1px solid rgba(200,169,110,0.2);
+    }
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; }
+    .cert-card {
+      background: rgba(255,255,255,0.04);
+      padding: 1.6rem 1.8rem;
+      text-decoration: none;
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      transition: background 0.25s;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .cert-card:hover { background: rgba(200,169,110,0.08); border-color: rgba(200,169,110,0.25); }
+    .cert-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border: 1px solid rgba(200,169,110,0.4);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .cert-info { flex: 1; }
+    .cert-code {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); display: block; margin-bottom: 0.3rem;
+    }
+    .cert-name {
+      font-size: 0.88rem; color: rgba(255,255,255,0.85);
+      line-height: 1.4; font-weight: 300; margin-bottom: 0.3rem;
+    }
+    .cert-date { font-size: 0.72rem; color: rgba(255,255,255,0.35); }
+    .cert-arrow {
+      color: rgba(200,169,110,0.5); font-size: 1rem; align-self: center;
+      transition: transform 0.2s, color 0.2s;
+    }
+    .cert-card:hover .cert-arrow { transform: translateX(4px); color: var(--accent); }
+
+    /* ── SKILLS ── */
+    .skills { background: var(--white); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+    .skill-group-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 400; color: var(--navy);
+      margin-bottom: 1.5rem; padding-bottom: 0.8rem;
+      border-bottom: 1px solid #e8e4dc;
+    }
+    .skill-item {
+      display: flex; align-items: baseline; gap: 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+    .skill-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0; margin-top: 0.4rem;
+    }
+    .skill-name { font-size: 0.88rem; color: #3a3a32; font-weight: 300; line-height: 1.4; }
+    .skill-level {
+      font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-left: auto; flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-dk); padding: 3rem 6rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 300; color: rgba(255,255,255,0.6);
+    }
+    .footer-note { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-text { padding: 7rem 2rem 4rem; }
+      section { padding: 5rem 2rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Aleksandar Babić</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="hero-eyebrow">Structural Engineer · Portfolio</span>
+    <h1 class="hero-name">Aleksandar<br><em>Babić</em></h1>
+    <p class="hero-title">MSc Structural Engineering</p>
+    <p class="hero-summary">
+      Nearly 10 years of experience in FEM analysis and design of steel and reinforced concrete structures. 
+      Specialist in complex connection design, large-span structures and BIM-integrated workflows.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">Steel Structures</span>
+      <span class="badge">RC Structures</span>
+      <span class="badge">FEM Analysis</span>
+      <span class="badge">BIM</span>
+      <span class="badge">EU Citizen</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-grid">
+      <img src="assets/images/steel_hall_robot.png" alt="Steel structure FEM model" />
+      <img src="assets/images/joint_render.png" alt="Steel connection" />
+      <img src="assets/images/highrise_robot.png" alt="High-rise structure" />
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner fade-up">
+    <div class="about-meta">
+      <span class="section-label">About</span>
+      <div class="about-meta-item">
+        <span class="about-meta-label">Location</span>
+        <span class="about-meta-value">Belgrade, Serbia</span>
+      </div>
+      <div class="about-meta-item">
+        <span class="about-meta-label">Citizenship</span>
+        <span class="about-meta-value">EU Citizen</span>
+      </div>
+      <div class="about-meta-item">
+        <span class="about-meta-label">Education</span>
+        <span class="about-meta-value">MSc Structural Engineering<br>University of Belgrade, 2024</span>
+      </div>
+      <div class="about-meta-item">
+        <span class="about-meta-label">Experience</span>
+        <span class="about-meta-value">~10 Years</span>
+      </div>
+      <div class="about-meta-item">
+        <span class="about-meta-label">Languages</span>
+        <span class="about-meta-value">English (C1)<br>German (A1, improving)<br>Serbian (Native)</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="divider"></div>
+      <p>
+        Structural engineer with nearly 10 years of experience in FEM analysis and design of steel 
+        and reinforced concrete structures. Currently working remotely with a London-based engineering 
+        firm, delivering high-quality structural calculations for residential and hospitality projects.
+      </p>
+      <p>
+        Complemented by in-depth expertise in industry-leading structural software, developed through 
+        hands-on engineering practice and direct collaboration with software developers. My academic 
+        focus — from elective courses through to MSc thesis on multiplanar welded joints in lattice 
+        structures — has been consistently oriented toward steel design.
+      </p>
+      <p>
+        EU citizen, open to relocation and committed to continuing professional development toward 
+        obtaining a professional engineering licence in Germany.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <span class="section-label">Selected Work</span>
+  <h2 class="section-title fade-up">Project Examples</h2>
+
+  <div class="projects-grid">
+
+    <!-- Project 1: Steel Sports Hall -->
+    <div class="project-card fade-up">
+      <div class="project-img-wrap">
+        <img class="project-img" src="assets/images/steel_hall_revit.jpg" alt="Steel Sports Hall — Revit model" />
+        <div class="project-overlay">
+          <a class="overlay-btn" href="assets/images/steel_hall_revit.jpg" target="_blank">Physical Model</a>
+          <a class="overlay-btn" href="assets/images/steel_hall_analytical.jpg" target="_blank">Analytical Model</a>
+          <a class="overlay-btn" href="assets/images/steel_hall_robot.png" target="_blank">FEM Model</a>
+          <a class="overlay-btn" href="assets/docs/steel_hall_drawing.pdf" target="_blank">Drawing</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="project-type">Steel Structure</span>
+        <h3 class="project-name">Steel Sports Hall</h3>
+        <p class="project-subtitle">Structural modelling and analysis</p>
+        <p class="project-desc">
+          A large-span steel structure for a sports facility, comprising curved lattice trusses and a secondary 
+          purlin system using circular and rectangular hollow sections. The physical model was created in Autodesk 
+          Revit, from which the analytical model was derived and exported via BIM workflow directly into Autodesk 
+          Robot Structural Analysis for further structural analysis.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Autodesk Revit</span>
+          <span class="tag">Robot Structural</span>
+          <span class="tag">BIM</span>
+          <span class="tag">Large-span</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: Steel Joint -->
+    <div class="project-card fade-up">
+      <div class="project-img-wrap">
+        <img class="project-img" src="assets/images/joint_render.png" alt="Complex steel joint" />
+        <div class="project-overlay">
+          <a class="overlay-btn" href="assets/images/joint_render.png" target="_blank">3D View</a>
+          <a class="overlay-btn" href="assets/docs/joint_drawing.pdf" target="_blank">Drawing</a>
+          <a class="overlay-btn" href="assets/docs/joint_calcs.pdf" target="_blank">Calculations</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="project-type">Steel Structure</span>
+        <h3 class="project-name">Complex Steel Joint</h3>
+        <p class="project-subtitle">Steel connection design and verification</p>
+        <p class="project-desc">
+          Design and verification of a geometrically complex bolted steel joint connecting a main circular hollow 
+          section chord with multiple tubular bracing members, purlin trusses and lateral braces at various spatial 
+          angles. Analysis performed using the component-based finite element method (CBFEM) in IDEA StatiCa, 
+          covering plate stresses, bolt forces, weld utilisation and local deformations under multiple ULS and 
+          accidental seismic load combinations.
+        </p>
+        <div class="project-tags">
+          <span class="tag">IDEA StatiCa</span>
+          <span class="tag">CBFEM</span>
+          <span class="tag">CHS/RHS</span>
+          <span class="tag">Seismic</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3: High-rise -->
+    <div class="project-card fade-up">
+      <div class="project-img-wrap">
+        <img class="project-img" src="assets/images/highrise_arch.jpg" alt="29-storey residential building" />
+        <div class="project-overlay">
+          <a class="overlay-btn" href="assets/images/highrise_arch.jpg" target="_blank">Arch. Model</a>
+          <a class="overlay-btn" href="assets/images/highrise_structural.jpg" target="_blank">Structural Model</a>
+          <a class="overlay-btn" href="assets/images/highrise_analytical.jpg" target="_blank">Analytical Model</a>
+          <a class="overlay-btn" href="assets/images/highrise_robot.png" target="_blank">FEM Model</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="project-type">Reinforced Concrete Structure</span>
+        <h3 class="project-name">Residential High-rise</h3>
+        <p class="project-subtitle">Structural modelling and FEM analysis</p>
+        <p class="project-desc">
+          Structural modelling and FEM analysis of a 29-storey reinforced concrete residential building comprising 
+          RC shear walls, flat slabs and columns of varying cross-sections. The physical and analytical models were 
+          developed in Autodesk Revit and exported via BIM workflow into Autodesk Robot Structural Analysis for 
+          global FEM analysis.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Autodesk Revit</span>
+          <span class="tag">Robot Structural</span>
+          <span class="tag">BIM</span>
+          <span class="tag">High-rise</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4: RC Slab -->
+    <div class="project-card fade-up">
+      <div class="project-img-wrap" style="background: var(--navy); display:flex; align-items:center; justify-content:center;">
+        <img class="project-img" src="assets/docs/slab_calcs.pdf" alt="RC Flat Slab"
+          style="object-fit:contain; padding:2rem;"
+          onerror="this.style.display='none'; this.parentNode.innerHTML += '<div style=\'color:rgba(255,255,255,0.4);font-size:0.85rem;letter-spacing:0.1em;text-align:center;padding:3rem;\'>RC FLAT SLAB<br>LOCAL ANALYSIS</div>'" />
+        <div class="project-overlay">
+          <a class="overlay-btn" href="assets/docs/slab_calcs.pdf" target="_blank">View Calculations</a>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="project-type">Reinforced Concrete Structure</span>
+        <h3 class="project-name">RC Flat Slab</h3>
+        <p class="project-subtitle">Local analysis and design</p>
+        <p class="project-desc">
+          Local analysis and design of a reinforced concrete flat slab, including required reinforcement calculation, 
+          crack width verification, deflection analysis and punching shear design at multiple column positions, 
+          covering internal, edge and corner column configurations per Eurocode 2.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Robot Structural</span>
+          <span class="tag">Eurocode 2</span>
+          <span class="tag">Punching Shear</span>
+          <span class="tag">Local Analysis</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="certificates" id="certificates">
+  <span class="section-label">Continuous Learning</span>
+  <h2 class="section-title fade-up">IDEA StatiCa Certifications</h2>
+  <p class="certs-intro fade-up">
+    Six completed courses from IDEA StatiCa Campus, covering steel connection design, 
+    stability analysis, reinforced concrete design and BIM interoperability — all completed in 2024.
+  </p>
+
+  <div class="certs-group fade-up">
+    <span class="certs-group-label">Steel Series</span>
+    <div class="certs-grid">
+      <a class="cert-card" href="assets/certs/cert_s1.pdf" target="_blank">
+        <div class="cert-icon">S1</div>
+        <div class="cert-info">
+          <span class="cert-code">Steel · Essentials</span>
+          <p class="cert-name">Essentials of Steel Connection Design</p>
+          <span class="cert-date">October 2024</span>
+        </div>
+        <span class="cert-arrow">→</span>
+      </a>
+      <a class="cert-card" href="assets/certs/cert_s2.pdf" target="_blank">
+        <div class="cert-icon">S2</div>
+        <div class="cert-info">
+          <span class="cert-code">Steel · Advanced</span>
+          <p class="cert-name">Advanced Topics in Steel Connection Design</p>
+          <span class="cert-date">December 2024</span>
+        </div>
+        <span class="cert-arrow">→</span>
+      </a>
+      <a class="cert-card" href="assets/certs/cert_s3.pdf" target="_blank">
+        <div class="cert-icon">S3</div>
+        <div class="cert-info">
+          <span class="cert-code">Steel · Stability</span>
+          <p class="cert-name">Structural Design of Stability-Sensitive Members</p>
+          <span class="cert-date">December 2024</span>
+        </div>
+        <span class="cert-arrow">→</span>
+      </a>
+      <a class="cert-card" href="assets/certs/cert_s4.pdf" target="_blank">
+        <div class="cert-icon">S4</div>
+        <div class="cert-info">
+          <span class="cert-code">Steel · BIM</span>
+          <p class="cert-name">BIM Interoperability and Additional Tools</p>
+          <span class="cert-date">December 2024</span>
+        </div>
+        <span class="cert-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="certs-group fade-up">
+    <span class="certs-group-label">Concrete Series</span>
+    <div class="certs-grid">
+      <a class="cert-card" href="assets/certs/cert_c1.pdf" target="_blank">
+        <div class="cert-icon">C1</div>
+        <div class="cert-info">
+          <span class="cert-code">Concrete · Sections</span>
+          <p class="cert-name">Structural Design of Reinforced Concrete Sections</p>
+          <span class="cert-date">November 2024</span>
+        </div>
+        <span class="cert-arrow">→</span>
+      </a>
+      <a class="cert-card" href="assets/certs/cert_c2.pdf" target="_blank">
+        <div class="cert-icon">C2</div>
+        <div class="cert-info">
+          <span class="cert-code">Concrete · Discontinuity</span>
+          <p class="cert-name">Structural Design of RC Elements with Discontinuity Regions</p>
+          <span class="cert-date">November 2024</span>
+        </div>
+        <span class="cert-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <span class="section-label">Expertise</span>
+  <h2 class="section-title fade-up">Technical Skills</h2>
+  <div class="skills-grid fade-up">
+
+    <div class="skill-group">
+      <h3 class="skill-group-title">Software</h3>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Autodesk Revit</span>
+        <span class="skill-level">Expert</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Autodesk Robot Structural Analysis</span>
+        <span class="skill-level">Expert</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">IDEA StatiCa</span>
+        <span class="skill-level">Expert</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">SOFiSTiK</span>
+        <span class="skill-level">Proficient</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Advance Steel</span>
+        <span class="skill-level">Proficient</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">AutoCAD</span>
+        <span class="skill-level">Proficient</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3 class="skill-group-title">Structural Analysis</h3>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Global & local FEM analysis</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Steel structure analysis</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">RC structure analysis</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Steel connection design & verification</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">Analytical model development</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">BIM workflows</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3 class="skill-group-title">Codes & Standards</h3>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">EC1 — Actions on Structures</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">EC2 — Reinforced Concrete</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">EC3 — Steel Structures</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">EC4 — Composite Structures</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">EC8 — Seismic Design</span>
+      </div>
+      <div class="skill-item">
+        <div class="skill-dot"></div>
+        <span class="skill-name">EC9 — Aluminium Structures</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Aleksandar Babić — Structural Engineer</span>
+  <span class="footer-note">babic.sale@yahoo.com · +381 62 338 977</span>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // RC slab card — show placeholder since PDF can't render as img
+  const slabImg = document.querySelector('.project-card:last-child .project-img');
+  if (slabImg) {
+    slabImg.onerror = function() {
+      this.parentNode.style.display = 'flex';
+      this.parentNode.style.alignItems = 'center';
+      this.parentNode.style.justifyContent = 'center';
+      this.style.display = 'none';
+      const placeholder = document.createElement('div');
+      placeholder.style.cssText = 'color:rgba(255,255,255,0.3);font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;text-align:center;padding:2rem;';
+      placeholder.innerHTML = 'RC Flat Slab<br><span style="font-size:0.65rem;color:rgba(255,255,255,0.2)">Local Analysis & Design</span>';
+      this.parentNode.insertBefore(placeholder, this.nextSibling);
+    };
+  }
+</script>
+</body>
+</html>
